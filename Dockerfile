@@ -14,7 +14,7 @@ ENV BLOOD_CC="clang"
 WORKDIR /app
 COPY package.blood package.lock main.blood index.html why-blood-in-ai.html ./
 
-RUN blood check && blood test && blood build hello.main -o /app/server
+RUN blood pkg fetch && blood check && blood test && blood build hello.main -o /app/server
 
 FROM ubuntu:24.04
 
