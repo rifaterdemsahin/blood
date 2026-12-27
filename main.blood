@@ -1,0 +1,101 @@
+namespace hello
+
+pub fn greet() -> str {
+    "Hello, World! from Blood (blood-lang.org)\n"
+}
+
+pub fn hello_json() -> str {
+    "{\"greeting\":\"Hello, World! from Blood (blood-lang.org)\",\"language\":\"Blood\",\"version\":\"0.0.25\",\"tagline\":\"A stupidly fast language for building anything.\",\"runtime\":\"native-blood-http\"}"
+}
+
+pub fn parse_port(raw: Option<str>, fallback: u16) -> u16 {
+    let .Some(s) = raw else { return fallback }
+    let n = std.num.parse_u64(s.trim()) catch { _ => return fallback }
+    if (n == 0 || n > 65535) {
+        return fallback
+    }
+    n.to_u16()
+}
+
+pub fn write_http_response(
+    status: u16,
+    reason: str,
+    content_type: str,
+    body: str,
+    close: bool,
+    mut tx: std.bytes.Bytes,
+) {
+    tx.push_str("HTTP/1.1 ")
+    tx.push_u64(status.to_u64())
+    tx.push_byte(' ')
+    tx.push_str(reason)
+    tx.push_str("\r\nContent-Type: ")
+    tx.push_str(content_type)
+    tx.push_str("\r\nContent-Length: ")
+    tx.push_u64(body.len())
+    tx.push_str("\r\nConnection: ")
+    if (close) {
+        tx.push_str("close")
+    } else {
+        tx.push_str("keep-alive")
+    }
+    tx.push_str("\r\n\r\n")
+    tx.push_str(body)
+}
+
+pub struct HelloHandler {
+    pub html: str,
+    pub why_ai_html: str,
+}
+
+impl http.Handler for HelloHandler {
+    fn check_head(mut h: Self, head: http.RequestHead, rx: [u8], date: [u8], mut tx: std.bytes.Bytes) -> bool {
+        true
+    }
+
+    fn handle(mut h: Self, req: http.WireRequest, rx: [u8], date: [u8], close: bool, mut tx: std.bytes.Bytes) {
+        let path = std.text.from_utf8_slice(http.path_bytes(rx, req.head)) catch { _ => "/" }
+
+        if (path == "/" || path == "/index.html") {
+            write_http_response(200, "OK", "text/html; charset=utf-8", h.html, close, mut tx)
+        } else if (path == "/why-ai" || path == "/why-blood-in-ai.html") {
+            write_http_response(200, "OK", "text/html; charset=utf-8", h.why_ai_html, close, mut tx)
+        } else if (path == "/api/hello") {
+            write_http_response(200, "OK", "application/json; charset=utf-8", hello_json(), close, mut tx)
+        } else if (path == "/health") {
+            write_http_response(200, "OK", "text/plain; charset=utf-8", greet(), close, mut tx)
+        } else {
+            write_http_response(404, "Not Found", "text/plain; charset=utf-8", "404 Not Found\n", close, mut tx)
+        }
+    }
+}
+
+pub fn main() needs { std.sys.Host } fails { std.sys.IoError, std.Malformed } {
+    let port = parse_port(std.sys.Env.var("PORT"), 30080)
+    let html = std.sys.Fs.read_text("index.html") catch {
+        _ => "<!doctype html><html><body><h1>Hello, World! from Blood</h1></body></html>"
+    }
+    let why_ai_html = std.sys.Fs.read_text("why-blood-in-ai.html") catch {
+        _ => "<!doctype html><html><body><h1>Why Use Blood in the Age of AI?</h1></body></html>"
+    }
+    let listener = http.listen_on(http.ANY_ADDR, port)?
+    defer std.sys.Net.close(move listener) catch { _ => () }
+    std.sys.Stdio.write_out("Blood HTTP server listening on http://0.0.0.0:$port\n")?
+    let handler = HelloHandler { html: html, why_ai_html: why_ai_html }
+    http.serve_handler(listener, mut handler, http.Config {}, 1024)?
+}
+
+test "greets" {
+    assert greet() == "Hello, World! from Blood (blood-lang.org)\n"
+}
+
+test "hello json" {
+    assert hello_json().contains("blood-lang.org")
+}
+
+test "parse port" {
+    assert parse_port(.None, 30080) == 30080
+    assert parse_port(.Some("8080"), 30080) == 8080
+    assert parse_port(.Some("0"), 30080) == 30080
+    assert parse_port(.Some("bad"), 30080) == 30080
+}

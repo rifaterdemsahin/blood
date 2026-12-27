@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hello, Blood — A stupidly fast language for building anything</title>
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --surface: #13151c;
+      --surface-2: #1a1d27;
+      --border: #262a38;
+      --text: #eef1f7;
+      --muted: #9aa3b2;
+      --accent: #ef4444;
+      --accent-soft: rgba(239, 68, 68, 0.14);
+      --green: #22c55e;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(circle at top right, rgba(239, 68, 68, 0.10), transparent 45%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 28px;
+      margin-bottom: 36px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      margin-bottom: 16px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.15;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-size: 1.125rem;
+      color: var(--muted);
+      margin: 0 0 20px;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { border-color: #4b5563; background: var(--surface-2); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #dc2626; border-color: #dc2626; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: #fff;
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    section {
+      margin-bottom: 40px;
+    }
+    h2 {
+      font-size: 1.35rem;
+      margin: 0 0 14px;
+      letter-spacing: -0.01em;
+    }
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.55;
+      color: #e5e7eb;
+      margin: 12px 0 0;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 0.9em;
+      background: var(--surface-2);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    pre code {
+      background: none;
+      padding: 0;
+    }
+    .live-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .live-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .status-pill {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: #fca5a5; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">
+        <span class="dot"></span>
+        <span>blood 0.0.25 &middot; native HTTP server on Fly.io</span>
+      </div>
+      <h1>Hello, World! from Blood</h1>
+      <p class="subtitle">
+        <strong>A stupidly fast language for building anything.</strong>
+        This page is served directly by a native binary compiled with
+        <code>blood build</code> and deployed to Fly.io.
+      </p>
+      <div class="links">
+        <a class="btn btn-primary" href="/why-ai">Why Blood in the Age of AI &rarr;</a>
+        <a class="btn" href="https://blood-lang.org" target="_blank" rel="noopener">blood-lang.org</a>
+        <a class="btn" href="https://github.com/anomalyco/blood" target="_blank" rel="noopener">anomalyco/blood</a>
+        <a class="btn" href="/api/hello">/api/hello (JSON)</a>
+        <a class="btn" href="/health">/health</a>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Memory-Safe, Zero GC</h3>
+        <p>
+          Compile-time ownership and linear types (like <code>std.os.Fd</code>)
+          ensure resources are closed on every exit path via <code>defer</code>,
+          without a garbage collector or lifetime annotations.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Typed Effects</h3>
+        <p>
+          Functions explicitly declare capabilities in their signatures
+          (<code>needs { std.sys.Host }</code>) and packages declare
+          sandboxed <code>caps</code> in <code>package.blood</code>.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Batteries Included</h3>
+        <p>
+          First-party <code>http</code>, <code>sql</code>, <code>tls</code>,
+          <code>regex</code>, and <code>ui</code> packages compile into a
+          single fast native executable with Clang.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Live Server Check</h2>
+      <div class="live-box">
+        <div class="live-controls">
+          <button class="btn btn-primary" id="ping-btn" type="button">Ping /api/hello</button>
+          <button class="btn" id="health-btn" type="button">Ping /health</button>
+          <span class="status-pill" id="latency">Click a button to query the Blood binary</span>
+        </div>
+        <pre><code id="live-output">{ "status": "ready" }</code></pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>1. Hello World &amp; HTTP Server (<code>main.blood</code>)</h2>
+      <p>
+        Our Blood program defines <code>greet()</code>, unit tests inline with
+        <code>test "..."</code>, and an <code>http.Handler</code> implementation
+        listening on <code>0.0.0.0:$PORT</code> using <code>http.listen_on(http.ANY_ADDR, port)</code>.
+      </p>
+      <pre><code>namespace hello
+
+pub fn greet() -&gt; str {
+    "Hello, World! from Blood (blood-lang.org)\n"
+}
+
+pub fn main() needs { std.sys.Host } fails { std.sys.IoError, std.Malformed } {
+    let port = parse_port(std.sys.Env.var("PORT"), 30080)
+    let html = std.sys.Fs.read_text("index.html") catch {
+        _ =&gt; "&lt;!doctype html&gt;&lt;html&gt;&lt;body&gt;&lt;h1&gt;Hello, World! from Blood&lt;/h1&gt;&lt;/body&gt;&lt;/html&gt;"
+    }
+    let listener = http.listen_on(http.ANY_ADDR, port)?
+    defer std.sys.Net.close(move listener) catch { _ =&gt; () }
+    std.sys.Stdio.write_out("Blood HTTP server listening on http://0.0.0.0:$port\n")?
+    let handler = HelloHandler { html: html }
+    http.serve_handler(listener, mut handler, http.Config {}, 1024)?
+}</code></pre>
+    </section>
+
+    <section>
+      <h2>2. Package Capabilities (<code>package.blood</code>)</h2>
+      <p>
+        Dependencies are declared with explicit capability bounds so the compiler
+        verifies what host resources each dependency can touch.
+      </p>
+      <pre><code>Package {
+    name: "hello"
+    version: "0.1.0"
+    entry: "hello.main"
+    deps: [
+        Dep { name: "http", source: .Blood, caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }
+    ]
+    grants: [
+        Grant { via: ["http", "schedule"], caps: [.Clock] }
+        Grant { via: ["http", "tls"], caps: [.Fs] }
+        Grant { via: ["http", "tls.io"], caps: [.Fs, .Net] }
+    ]
+}</code></pre>
+    </section>
+
+    <section>
+      <h2>3. Deploying to Fly.io</h2>
+      <p>
+        The <code>Dockerfile</code> installs Clang and the Blood toolchain on Ubuntu 24.04,
+        runs <code>blood test</code> and <code>blood build hello.main -o /app/server</code>,
+        and launches <code>/app/server</code> on <code>PORT=8080</code> for Fly.io.
+      </p>
+      <pre><code>blood check
+blood test
+blood build hello.main -o ./server
+fly deploy</code></pre>
+    </section>
+
+    <footer>
+      Built with <a href="https://blood-lang.org" target="_blank" rel="noopener">Blood</a> &middot;
+      Deployed on <a href="https://fly.io" target="_blank" rel="noopener">Fly.io</a>
+    </footer>
+  </div>
+
+  <script>
+    const out = document.getElementById("live-output");
+    const latencyEl = document.getElementById("latency");
+
+    async function callEndpoint(path, isJson) {
+      const t0 = performance.now();
+      try {
+        const res = await fetch(path);
+        const text = await res.text();
+        const ms = (performance.now() - t0).toFixed(2);
+        latencyEl.textContent = `HTTP ${res.status} in ${ms} ms`;
+        if (isJson) {
+          try {
+            out.textContent = JSON.stringify(JSON.parse(text), null, 2);
+            return;
+          } catch {}
+        }
+        out.textContent = text;
+      } catch (err) {
+        latencyEl.textContent = "Request failed";
+        out.textContent = String(err);
+      }
+    }
+
+    document.getElementById("ping-btn").addEventListener("click", () => callEndpoint("/api/hello", true));
+    document.getElementById("health-btn").addEventListener("click", () => callEndpoint("/health", false));
+  </script>
+</body>
+</html>

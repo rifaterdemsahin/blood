@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Why Use Blood in the Age of AI — blood-lang.org</title>
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --surface: #13151c;
+      --surface-2: #1a1d27;
+      --border: #262a38;
+      --text: #eef1f7;
+      --muted: #9aa3b2;
+      --accent: #ef4444;
+      --accent-soft: rgba(239, 68, 68, 0.14);
+      --green: #22c55e;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(circle at top left, rgba(239, 68, 68, 0.10), transparent 45%), var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { border-color: #4b5563; background: var(--surface-2); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #dc2626; border-color: #dc2626; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 28px;
+      margin-bottom: 36px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      line-height: 1.15;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-size: 1.125rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .pillar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    .pillar h2 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      color: #fff;
+    }
+    .pillar p {
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+    .pillar p:last-child { margin-bottom: 0; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.9em;
+      background: var(--surface-2);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #e5e7eb;
+    }
+    pre {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e5e7eb;
+      margin: 10px 0 0;
+    }
+    pre code { background: none; padding: 0; }
+    footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: #fca5a5; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a class="btn" href="/">&larr; Hello World Home</a>
+      <a class="btn btn-primary" href="https://blood-lang.org" target="_blank" rel="noopener">blood-lang.org</a>
+      <a class="btn" href="/api/hello">/api/hello</a>
+    </nav>
+
+    <header>
+      <div class="badge">AI-Native Systems Programming</div>
+      <h1>Why Use Blood in the Age of AI?</h1>
+      <p class="subtitle">
+        When AI coding agents write most of the code, the bottleneck shifts from
+        <strong>typing syntax</strong> to <strong>verification speed, capability boundaries, and zero-ambiguity feedback</strong>.
+        Blood (by Anomaly, the team behind OpenCode) is engineered for that exact loop.
+      </p>
+    </header>
+
+    <div class="pillar">
+      <h2>1. Sub-Second Incremental Feedback for Agent Loops</h2>
+      <p>
+        Traditional systems languages make AI agents wait seconds or minutes for full-crate rebuilds
+        just to see if a one-line edit compiles. Blood uses a <strong>store-backed compiler</strong>
+        that tracks definitions and runs only affected checks and tests (<code>blood test</code>) in fractions of a second,
+        with compact/JSON output built specifically for tool-calling agents.
+      </p>
+    </div>
+
+    <div class="pillar">
+      <h2>2. Capability-Safe Sandboxing by Default (<code>needs</code> &amp; <code>caps</code>)</h2>
+      <p>
+        When an AI agent writes or pulls a dependency, how do you know it won't silently exfiltrate
+        environment variables or touch the filesystem? In Blood, side effects are explicit in function signatures
+        and bounded in <code>package.blood</code>:
+      </p>
+      <pre><code>// A pure function cannot touch Net, Fs, or Env — the compiler enforces it.
+pub fn greet() -&gt; str {
+    "Hello, World! from Blood (blood-lang.org)\n"
+}
+
+// Dependencies must be explicitly granted capabilities:
+Dep { name: "http", source: .Blood, caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }</code></pre>
+    </div>
+
+    <div class="pillar">
+      <h2>3. Memory Safety Without Lifetime Gymnastics</h2>
+      <p>
+        AI models frequently struggle with complex lifetime annotations (<code>'a</code>, <code>'b</code>)
+        in Rust, burning tokens in borrow-checker retry loops. Blood gives you <strong>zero-GC, compile-time
+        ownership and linear resource safety</strong> (e.g. requiring <code>std.os.Fd</code> to be closed on every
+        exit path with <code>defer</code>) without manual lifetime syntax.
+      </p>
+    </div>
+
+    <div class="pillar">
+      <h2>4. Built-in Verification &amp; Model Checking</h2>
+      <p>
+        In the age of AI, generating code is cheap; proving it is right is everything.
+        Blood ships with inline <code>test "..."</code> blocks, property-based fuzzing
+        (<code>blood test --fuzz</code>), and the <code>verify</code> package for model-checking
+        state spaces natively.
+      </p>
+    </div>
+
+    <div class="pillar">
+      <h2>5. Batteries-Included Ecosystem (Less Hallucinated Deps)</h2>
+      <p>
+        Instead of agents guessing from dozens of incompatible third-party crates, Blood ships
+        first-party, version-locked packages for <code>http</code>, <code>tls</code>, <code>sql</code>,
+        <code>bsqlite</code>, <code>pg</code>, <code>regex</code>, <code>json</code>, <code>grammar</code>,
+        and GPU-accelerated <code>ui</code>.
+      </p>
+    </div>
+
+    <footer>
+      <a href="/">&larr; Back to Hello World</a> &middot;
+      <a href="https://blood-lang.org" target="_blank" rel="noopener">blood-lang.org</a> &middot;
+      <a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener">anomalyco/blood</a>
+    </footer>
+  </div>
+</body>
+</html>
